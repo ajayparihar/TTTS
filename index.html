@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- TTTS Encryptor - Main HTML Interface -->
+<!-- A Progressive Web App for encoding/decoding text to TUNG SAHUR Morse code -->
+<!-- Features real-time conversion, audio playback, and file download/sharing -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Favicon and app icons for various devices -->
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+    <link rel="icon" href="favicon_io/favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
+    <title>TTTS Encryptor:</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">
+            <span class="logo-text">TTTS Encryptor:</span>
+        </div>
+        <div class="nav-badge">Encryptor</div>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- HERO -->
+        <div class="hero">
+            <h1>TTTS <em>/</em> Encryptor</h1>
+            <p>Real-time encryptor</p>
+        </div>
+
+        <!-- MODE TOGGLE -->
+        <div class="mode-toggle">
+            <button class="mode-btn active" id="modeTextBtn" onclick="setMode('encode')">
+                Text → TUNG SAHUR
+            </button>
+            <button class="mode-btn" id="modeMorseBtn" onclick="setMode('decode')">
+                TUNG SAHUR → Text
+            </button>
+        </div>
+
+        <!-- TRANSLATOR CARD -->
+        <div class="card">
+
+            <!-- Input -->
+            <div class="card-input">
+                <div class="field-label">
+                    <span id="inputLabel">Input</span>
+                    <span class="char-count" id="charCount">0</span>
+                </div>
+                <textarea
+                    id="inputArea"
+                    placeholder="Start typing..."
+                    spellcheck="false"
+                    autocomplete="off"
+                    oninput="onInput()"
+                ></textarea>
+            </div>
+
+            <!-- Divider / Swap -->
+            <div class="card-divider">
+                <div class="divider-line"></div>
+                <div class="divider-pill" onclick="swapMode()" title="Swap">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 5h12M10 2l4 3-4 3M14 11H2M6 8l-4 3 4 3"/>
+                    </svg>
+                    Swap
+                </div>
+                <div class="divider-line"></div>
+            </div>
+
+            <!-- Output -->
+            <div class="card-output">
+                <div class="field-label">
+                    <span id="outputLabel">Output</span>
+                </div>
+                <div class="output-box empty" id="outputArea">
+                    Output will appear as you type...
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+            <button class="btn" onclick="copyOutput()">Copy Output</button>
+            <button class="btn btn-ghost" onclick="clearAll()">Clear</button>
+            <button class="btn" id="playBtn" onclick="playFullAudio()">Play</button>
+            <button class="btn btn-ghost" id="pauseBtn" onclick="pauseAudio()">Pause</button>
+            <button class="btn" id="downloadBtn" onclick="downloadAudio()">Download</button>
+            <button class="btn" id="shareBtn" onclick="shareAudio()">Share</button>
+            <span class="copy-toast" id="copyToast">Copied to clipboard</span>
+        </div>
+
+        <!-- AUDIO DASHBOARD -->
+        <div class="audio-dashboard" id="audioDashboard">
+            <audio id="audioPlayer" preload="auto"></audio>
+            <div class="audio-controls">
+                <input type="range" id="seekBar" min="0" max="0" value="0" step="0.01">
+                <span id="timeLabel">0:00 / 0:00</span>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+            </div>
+        </div>
+
+        <!-- REFERENCE TABLE -->
+        <div class="ref-toggle-wrap">
+            <button class="ref-toggle-btn" onclick="toggleRef()">
+                <span>Reference Table</span>
+                <span class="ref-arrow" id="refArrow">▾</span>
+            </button>
+            <div class="ref-body" id="refBody">
+                <div class="ref-grid" id="refGrid"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="aud/audio-manifest.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
